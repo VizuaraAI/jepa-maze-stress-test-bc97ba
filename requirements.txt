@@ -1,0 +1,9 @@
+# Core (works on Apple silicon MPS, CUDA (Colab) and CPU)
+torch>=2.4
+numpy>=1.26
+scikit-learn>=1.5
+pandas>=2.2
+pyyaml>=6.0
+matplotlib>=3.9
+tqdm>=4.66
+pytest>=8.0

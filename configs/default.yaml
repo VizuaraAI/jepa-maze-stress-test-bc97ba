@@ -1,0 +1,58 @@
+# Default configuration. Every value here maps to a sentence in the paper's Method section.
+seed: 0
+device: auto            # auto -> mps, then cuda, then cpu
+out_dir: runs/default
+
+maze:
+  sizes: [9, 13, 17]    # grid side length including walls (odd numbers)
+  img_size: 64
+  cell_px: 8            # high-res pixels per grid cell before resampling to img_size
+
+data:                   # reward-free random play
+  n_layouts: 2000
+  episodes_per_layout: 20
+  episode_len: 100
+  seq_len: 4            # multi-step prediction length used in training
+  num_workers: 0        # keep 0 on macOS/MPS
+
+model:
+  latent_dim: 64
+  hidden: 512
+  sigreg_weight: 0.1    # the single loss hyperparameter (lambda)
+  sigreg_projections: 256
+
+train:
+  steps: 15000
+  batch_size: 128
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  log_every: 200
+  ckpt_every: 5000
+
+planner:
+  horizon: 16
+  samples: 256
+  elites: 32
+  iters: 5
+  replan_every: 4
+  smoothing: 0.2
+  path_weight: 0.1      # beta in the cost
+  max_steps_factor: 4   # episode budget = factor * BFS distance
+
+gate:
+  warmup: 4             # h observed transitions before planning
+
+natural_distribution:   # p0, the distribution rarity is measured under
+  p_no_shift: 0.7       # the remaining mass is split evenly across shift kinds
+
+shifts:
+  colour: [30, 90, 180]       # hue rotation in degrees
+  wall: [0.5, 1.5, 2.0]       # wall thickness factor
+  goal: [1, 2]                # goal marker offset in cells
+
+search:
+  budget: 2000
+  batch: 100            # episodes per adaptive round
+  ce_alpha: 0.5
+  floor: 0.02           # minimum proposal mass, prevents proposal starvation
+  attribute: true       # oracle reruns on failures
